@@ -160,9 +160,9 @@ function App() {
   })
 
   return (
-    <div className="min-h-svh bg-neutral-950 font-sans text-neutral-200 antialiased">
-      <div className="mx-auto max-w-6xl px-4 py-8 lg:px-8">
-        <header className="mb-8 flex items-baseline justify-between">
+    <div className="flex h-dvh flex-col overflow-hidden bg-neutral-950 font-sans text-neutral-200 antialiased">
+      <div className="flex min-h-0 w-full  flex-1 flex-col px-4 pb-4 pt-6 lg:px-8 lg:py-8">
+        <header className="mb-6 flex shrink-0 items-baseline justify-between lg:mb-8">
           <h1 className="font-display text-2xl font-semibold tracking-tight text-neutral-100">
             WLLPR
           </h1>
@@ -171,127 +171,133 @@ function App() {
           </p>
         </header>
 
-        <main className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-          <div className="space-y-6">
-            <WallpaperCanvas
-              format={format}
-              palette={palette}
-              mode={mode}
-              style={style}
-              seed={seed}
-            />
+        <div className="flex min-h-0 flex-1 flex-col gap-4 lg:flex-row lg:gap-6">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 lg:gap-6">
+            <div className="flex min-h-0 flex-1 items-center justify-center">
+              <WallpaperCanvas
+                format={format}
+                palette={palette}
+                mode={mode}
+                style={style}
+                seed={seed}
+              />
+            </div>
             {history.length > 0 && (
-              <HistoryStrip history={history} onSelect={restore} />
+              <div className="shrink-0">
+                <HistoryStrip history={history} onSelect={restore} />
+              </div>
             )}
           </div>
 
-          <ControlTicket
-            format={format}
-            palette={palette}
-            mode={mode}
-            style={displayStyle}
-            seed={seed}
-          >
-            <section className="space-y-5">
-              <div>
-                <span className={`mb-2 block ${LABEL}`}>Format</span>
-                <FormatToggle value={formatId} onChange={setFormatId} />
-                {formatId === CUSTOM_FORMAT_ID && (
-                  <div className="mt-3">
-                    <CustomSizeEditor
-                      width={customSize.w}
-                      height={customSize.h}
-                      onChange={(w, h) => setCustomSize({ w, h })}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <span className={`mb-2 block ${LABEL}`}>Palette</span>
-                <PaletteSwatches
-                  value={paletteId}
-                  onChange={setPaletteId}
-                  customColors={customColors}
-                />
-                {paletteId === 'custom' && (
-                  <div className="mt-3">
-                    <CustomPaletteEditor colors={customColors} onChange={setCustomColors} />
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <span className={`mb-2 block ${LABEL}`}>Mode</span>
-                <ModeToggle value={mode} onChange={setMode} />
-              </div>
-
-              <div>
-                <span className={`mb-2 block ${LABEL}`}>Style</span>
-                <StyleToggle value={style} onChange={setStyle} />
-              </div>
-
-              <div className="flex items-end justify-between">
-                <SeedDisplay seed={seed} />
-                <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
-                  unique
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <GenerateButton onClick={generate} />
-                <DownloadButton onClick={handleDownload} disabled={downloading} />
-                <div className="grid grid-cols-2 gap-2">
-                  <FavoriteButton active={isFavorite} onClick={toggleFavorite} />
-                  <button
-                    type="button"
-                    onClick={copyLink}
-                    className="rounded-lg border border-dashed border-neutral-800 px-4 py-2 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
-                  >
-                    {copied ? 'Link copied!' : 'Copy link'}
-                  </button>
-                </div>
-              </div>
-
-              {favorites.length > 0 && (
+          <aside className="h-2/5 min-h-0 shrink-0 overflow-y-auto overscroll-contain lg:h-auto lg:w-80 lg:shrink-0">
+            <ControlTicket
+              format={format}
+              palette={palette}
+              mode={mode}
+              style={displayStyle}
+              seed={seed}
+            >
+              <section className="space-y-5">
                 <div>
-                  <span className={`mb-2 block ${LABEL}`}>Favorites</span>
-                  <ul className="space-y-1.5">
-                    {favorites.map((favorite, i) => (
-                      <li
-                        key={`${favorite.seed}-${i}`}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => restore(favorite)}
-                          className="flex min-w-0 items-baseline gap-2 font-mono text-xs text-neutral-200 transition-colors hover:text-white"
-                        >
-                          <span className="shrink-0">{formatSeed(favorite.seed)}</span>
-                          <span className="truncate text-neutral-500">
-                            {favorite.palette.name} · {favorite.mode} · {favorite.style}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => removeFavorite(favorite)}
-                          aria-label={`Remove favorite ${favorite.seed}`}
-                          className="shrink-0 text-neutral-600 transition-colors hover:text-neutral-300"
-                        >
-                          ×
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className={`mb-2 block ${LABEL}`}>Format</span>
+                  <FormatToggle value={formatId} onChange={setFormatId} />
+                  {formatId === CUSTOM_FORMAT_ID && (
+                    <div className="mt-3">
+                      <CustomSizeEditor
+                        width={customSize.w}
+                        height={customSize.h}
+                        onChange={(w, h) => setCustomSize({ w, h })}
+                      />
+                    </div>
+                  )}
                 </div>
-              )}
 
-              <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
-                Space = generate · D = download
-              </p>
-            </section>
-          </ControlTicket>
-        </main>
+                <div>
+                  <span className={`mb-2 block ${LABEL}`}>Palette</span>
+                  <PaletteSwatches
+                    value={paletteId}
+                    onChange={setPaletteId}
+                    customColors={customColors}
+                  />
+                  {paletteId === 'custom' && (
+                    <div className="mt-3">
+                      <CustomPaletteEditor colors={customColors} onChange={setCustomColors} />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <span className={`mb-2 block ${LABEL}`}>Mode</span>
+                  <ModeToggle value={mode} onChange={setMode} />
+                </div>
+
+                <div>
+                  <span className={`mb-2 block ${LABEL}`}>Style</span>
+                  <StyleToggle value={style} onChange={setStyle} />
+                </div>
+
+                <div className="flex items-end justify-between">
+                  <SeedDisplay seed={seed} />
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
+                    unique
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  <GenerateButton onClick={generate} />
+                  <DownloadButton onClick={handleDownload} disabled={downloading} />
+                  <div className="grid grid-cols-2 gap-2">
+                    <FavoriteButton active={isFavorite} onClick={toggleFavorite} />
+                    <button
+                      type="button"
+                      onClick={copyLink}
+                      className="rounded-lg border border-dashed border-neutral-800 px-4 py-2 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
+                    >
+                      {copied ? 'Link copied!' : 'Copy link'}
+                    </button>
+                  </div>
+                </div>
+
+                {favorites.length > 0 && (
+                  <div>
+                    <span className={`mb-2 block ${LABEL}`}>Favorites</span>
+                    <ul className="space-y-1.5">
+                      {favorites.map((favorite, i) => (
+                        <li
+                          key={`${favorite.seed}-${i}`}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => restore(favorite)}
+                            className="flex min-w-0 items-baseline gap-2 font-mono text-xs text-neutral-200 transition-colors hover:text-white"
+                          >
+                            <span className="shrink-0">{formatSeed(favorite.seed)}</span>
+                            <span className="truncate text-neutral-500">
+                              {favorite.palette.name} · {favorite.mode} · {favorite.style}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeFavorite(favorite)}
+                            aria-label={`Remove favorite ${favorite.seed}`}
+                            className="shrink-0 text-neutral-600 transition-colors hover:text-neutral-300"
+                          >
+                            ×
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
+                  Space = generate · D = download
+                </p>
+              </section>
+            </ControlTicket>
+          </aside>
+        </div>
       </div>
     </div>
   )
