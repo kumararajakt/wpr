@@ -5,6 +5,11 @@ const STYLES: { id: Style; label: string }[] = [
   { id: 'bands', label: 'Bands' },
   { id: 'arcs', label: 'Arcs' },
   { id: 'dots', label: 'Dots' },
+  { id: 'mesh', label: 'Mesh' },
+  { id: 'voronoi', label: 'Voronoi' },
+  { id: 'halftone', label: 'Halftone' },
+  { id: 'noise', label: 'Noise' },
+  { id: 'contours', label: 'Contours' },
   { id: 'mix', label: 'Mix — random on each generate' },
 ]
 

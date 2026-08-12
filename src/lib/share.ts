@@ -59,6 +59,11 @@ export function readShareState(defaults: ShareState): ShareState {
     style === 'bands' ||
     style === 'arcs' ||
     style === 'dots' ||
+    style === 'mesh' ||
+    style === 'voronoi' ||
+    style === 'halftone' ||
+    style === 'noise' ||
+    style === 'contours' ||
     style === 'mix'
   )
     state.style = style
