@@ -1,9 +1,17 @@
 export interface Palette {
   id: string
   name: string
-  /** [blob, blob, mid, base] */
-  colors: [string, string, string, string]
+  /**
+   * Variable-length color pattern. The last entry is always the base/background
+   * tone; every entry before it is an accent color sampled by the generators.
+   * Presets use 4 entries (2 blobs + mid + base); custom palettes may hold
+   * 2–9 accents plus the base.
+   */
+  colors: string[]
 }
+
+export const MIN_ACCENTS = 2
+export const MAX_ACCENTS = 9
 
 export const PALETTES: Palette[] = [
   { id: 'aurora', name: 'Aurora', colors: ['#7c3aed', '#2dd4bf', '#6366f1', '#1e1b4b'] },

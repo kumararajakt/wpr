@@ -56,9 +56,7 @@ function App() {
   const [customSize, setCustomSize] = useState<{ w: number; h: number }>(
     initial.customSize,
   )
-  const [customColors, setCustomColors] = useState<[string, string, string, string]>(
-    initial.customColors,
-  )
+  const [customColors, setCustomColors] = useState<string[]>(initial.customColors)
   const [history, setHistory] = useState<Snapshot[]>([])
   const [favorites, setFavorites] = useState<Snapshot[]>(loadFavorites)
   const [downloading, setDownloading] = useState(false)

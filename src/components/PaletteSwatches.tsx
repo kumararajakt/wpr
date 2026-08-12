@@ -3,11 +3,12 @@ import { PALETTES, type Palette } from '../lib/palettes'
 interface Props {
   value: Palette['id']
   onChange: (id: Palette['id']) => void
-  customColors?: [string, string, string, string]
+  customColors?: string[]
 }
 
 export function PaletteSwatches({ value, onChange, customColors }: Props) {
   const customActive = value === 'custom'
+  const customAccents = customColors ? customColors.slice(0, -1) : []
 
   return (
     <ul className="flex flex-wrap gap-4">
@@ -57,7 +58,7 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
                   : 'border-neutral-700 group-hover:border-neutral-500'
               }`}
               style={{
-                background: `linear-gradient(135deg, ${customColors[0]}, ${customColors[1]})`,
+                background: `conic-gradient(from 0deg, ${customAccents.join(', ')})`,
               }}
             >
               <span className="text-sm leading-none text-neutral-950">+</span>

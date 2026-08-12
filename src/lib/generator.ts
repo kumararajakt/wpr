@@ -24,23 +24,24 @@ export function drawWallpaper(
   const rand = mulberry32(seed)
   const dark = mode === 'dark'
   const blend = dark ? 'screen' : 'multiply'
-  const colors = palette.colors.slice(0, 3)
+  const accents = palette.colors.slice(0, -1)
+  const base = palette.colors.at(-1) ?? '#000000'
 
-  drawBase(ctx, w, h, dark, palette.colors[3])
+  drawBase(ctx, w, h, dark, base)
 
   ctx.globalCompositeOperation = blend
   switch (style) {
     case 'bands':
-      drawBands(ctx, w, h, colors, rand, dark)
+      drawBands(ctx, w, h, accents, rand, dark)
       break
     case 'arcs':
-      drawArcs(ctx, w, h, colors, rand, dark)
+      drawArcs(ctx, w, h, accents, rand, dark)
       break
     case 'dots':
-      drawDots(ctx, w, h, colors, rand, dark)
+      drawDots(ctx, w, h, accents, rand, dark)
       break
     default:
-      drawBlobs(ctx, w, h, colors, rand, dark)
+      drawBlobs(ctx, w, h, accents, rand, dark)
   }
   ctx.globalCompositeOperation = 'source-over'
 

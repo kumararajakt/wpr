@@ -7,15 +7,30 @@ export interface ShareState {
   style: Style
   formatId: string
   customSize: { w: number; h: number }
-  customColors: [string, string, string, string]
+  customColors: string[]
 }
 
-export const DEFAULT_CUSTOM_COLORS: [string, string, string, string] = [
+export const DEFAULT_CUSTOM_COLORS: string[] = [
   '#f472b6',
   '#818cf8',
   '#22d3ee',
   '#111827',
 ]
+
+const HEX = /^[0-9a-fA-F]{6}$/
+
+function parseColors(value: string | null): string[] | null {
+  if (!value) return null
+  const parts = value.split(',')
+  if (parts.length < 3) return null
+  const colors: string[] = []
+  for (const part of parts) {
+    const v = part.trim()
+    if (!HEX.test(v)) return null
+    colors.push(`#${v.toLowerCase()}`)
+  }
+  return colors
+}
 
 export function readShareState(defaults: ShareState): ShareState {
   const params = new URLSearchParams(window.location.search)
@@ -53,11 +68,19 @@ export function readShareState(defaults: ShareState): ShareState {
   }
 
   if (state.paletteId === 'custom') {
-    const colors = state.customColors.map((_, i) => {
-      const v = params.get(`c${i}`)
-      return v && /^[0-9a-fA-F]{6}$/.test(v) ? `#${v}` : state.customColors[i]
-    }) as [string, string, string, string]
-    state.customColors = colors
+    const colors = parseColors(params.get('c'))
+    if (colors) {
+      state.customColors = colors
+    } else {
+      // Legacy links used c0..c3.
+      const legacy: string[] = []
+      for (let i = 0; i < 12; i++) {
+        const v = params.get(`c${i}`)
+        if (v && HEX.test(v)) legacy.push(`#${v.toLowerCase()}`)
+        else break
+      }
+      if (legacy.length >= 3) state.customColors = legacy
+    }
   }
 
   return state
@@ -75,7 +98,7 @@ export function writeShareState(state: ShareState): void {
     params.set('h', String(state.customSize.h))
   }
   if (state.paletteId === 'custom') {
-    state.customColors.forEach((c, i) => params.set(`c${i}`, c.replace('#', '')))
+    params.set('c', state.customColors.map((c) => c.replace('#', '')).join(','))
   }
   history.replaceState(null, '', `${window.location.pathname}?${params}`)
 }
