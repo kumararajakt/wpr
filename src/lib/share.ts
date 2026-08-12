@@ -5,6 +5,8 @@ export interface ShareState {
   paletteId: string
   mode: Mode
   style: Style
+  formatId: string
+  customSize: { w: number; h: number }
   customColors: [string, string, string, string]
 }
 
@@ -22,6 +24,8 @@ export function readShareState(defaults: ShareState): ShareState {
     paletteId: defaults.paletteId,
     mode: defaults.mode,
     style: defaults.style,
+    formatId: defaults.formatId,
+    customSize: { ...defaults.customSize },
     customColors: [...defaults.customColors],
   }
 
@@ -37,6 +41,16 @@ export function readShareState(defaults: ShareState): ShareState {
   const style = params.get('style')
   if (style === 'blobs' || style === 'bands' || style === 'arcs' || style === 'dots')
     state.style = style
+
+  const format = params.get('format')
+  if (format) state.formatId = format
+
+  if (state.formatId === 'custom') {
+    const w = Number(params.get('w'))
+    const h = Number(params.get('h'))
+    if (Number.isInteger(w) && w >= 1) state.customSize.w = w
+    if (Number.isInteger(h) && h >= 1) state.customSize.h = h
+  }
 
   if (state.paletteId === 'custom') {
     const colors = state.customColors.map((_, i) => {
@@ -55,6 +69,11 @@ export function writeShareState(state: ShareState): void {
   params.set('palette', state.paletteId)
   params.set('mode', state.mode)
   params.set('style', state.style)
+  params.set('format', state.formatId)
+  if (state.formatId === 'custom') {
+    params.set('w', String(state.customSize.w))
+    params.set('h', String(state.customSize.h))
+  }
   if (state.paletteId === 'custom') {
     state.customColors.forEach((c, i) => params.set(`c${i}`, c.replace('#', '')))
   }

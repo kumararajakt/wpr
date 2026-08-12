@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ControlTicket } from './components/ControlTicket'
 import { CustomPaletteEditor } from './components/CustomPaletteEditor'
+import { CustomSizeEditor } from './components/CustomSizeEditor'
 import { DownloadButton } from './components/DownloadButton'
 import { FavoriteButton } from './components/FavoriteButton'
 import { FormatToggle } from './components/FormatToggle'
@@ -13,7 +14,12 @@ import { StyleToggle } from './components/StyleToggle'
 import { WallpaperCanvas } from './components/WallpaperCanvas'
 import { downloadWallpaper } from './lib/download'
 import { loadFavorites, saveFavorites } from './lib/favorites'
-import { FORMATS, type Format } from './lib/formats'
+import {
+  CUSTOM_FORMAT_ID,
+  FORMATS,
+  makeCustomFormat,
+  type Format,
+} from './lib/formats'
 import type { Mode, Style } from './lib/generator'
 import { PALETTES, type Palette } from './lib/palettes'
 import { formatSeed, randomSeed } from './lib/seed'
@@ -35,16 +41,21 @@ function App() {
         paletteId: PALETTES[0].id,
         mode: 'dark',
         style: 'blobs',
+        formatId: FORMATS[0].id,
+        customSize: { w: 1920, h: 1080 },
         customColors: DEFAULT_CUSTOM_COLORS,
       }),
     [],
   )
 
-  const [formatId, setFormatId] = useState<Format['id']>(FORMATS[0].id)
+  const [formatId, setFormatId] = useState<Format['id']>(initial.formatId)
   const [paletteId, setPaletteId] = useState<Palette['id']>(initial.paletteId)
   const [mode, setMode] = useState<Mode>(initial.mode)
   const [style, setStyle] = useState<Style>(initial.style)
   const [seed, setSeed] = useState<number>(initial.seed)
+  const [customSize, setCustomSize] = useState<{ w: number; h: number }>(
+    initial.customSize,
+  )
   const [customColors, setCustomColors] = useState<[string, string, string, string]>(
     initial.customColors,
   )
@@ -53,7 +64,10 @@ function App() {
   const [downloading, setDownloading] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const format = FORMATS.find((f) => f.id === formatId) ?? FORMATS[0]
+  const format =
+    formatId === CUSTOM_FORMAT_ID
+      ? makeCustomFormat(customSize.w, customSize.h)
+      : FORMATS.find((f) => f.id === formatId) ?? FORMATS[0]
   const palette: Palette =
     paletteId === 'custom'
       ? { id: 'custom', name: 'Custom', colors: customColors }
@@ -63,8 +77,16 @@ function App() {
   const isFavorite = favorites.some((f) => snapshotsEqual(f, current))
 
   useEffect(() => {
-    writeShareState({ seed, paletteId, mode, style, customColors })
-  }, [seed, paletteId, mode, style, customColors])
+    writeShareState({
+      seed,
+      paletteId,
+      mode,
+      style,
+      formatId,
+      customSize,
+      customColors,
+    })
+  }, [seed, paletteId, mode, style, formatId, customSize, customColors])
 
   useEffect(() => {
     saveFavorites(favorites)
@@ -89,6 +111,9 @@ function App() {
     setMode(entry.mode)
     setStyle(entry.style)
     setFormatId(entry.format.id)
+    if (entry.format.id === CUSTOM_FORMAT_ID) {
+      setCustomSize({ w: entry.format.w, h: entry.format.h })
+    }
   }
 
   const toggleFavorite = () => {
@@ -172,6 +197,15 @@ function App() {
               <div>
                 <span className={`mb-2 block ${LABEL}`}>Format</span>
                 <FormatToggle value={formatId} onChange={setFormatId} />
+                {formatId === CUSTOM_FORMAT_ID && (
+                  <div className="mt-3">
+                    <CustomSizeEditor
+                      width={customSize.w}
+                      height={customSize.h}
+                      onChange={(w, h) => setCustomSize({ w, h })}
+                    />
+                  </div>
+                )}
               </div>
 
               <div>
