@@ -14,7 +14,7 @@ function clamp(n: number): number {
 export function CustomSizeEditor({ width, height, onChange }: Props) {
   return (
     <div className="grid grid-cols-2 gap-2">
-      <label className="block rounded-lg border border-edge bg-panel-deep p-2">
+      <label className="block rounded-xl border border-edge bg-panel-deep p-2">
         <span className="block text-[9px] font-medium uppercase tracking-wider text-muted">
           Width px
         </span>
@@ -28,7 +28,7 @@ export function CustomSizeEditor({ width, height, onChange }: Props) {
           className="w-full bg-transparent font-mono text-sm text-text outline-none"
         />
       </label>
-      <label className="block rounded-lg border border-edge bg-panel-deep p-2">
+      <label className="block rounded-xl border border-edge bg-panel-deep p-2">
         <span className="block text-[9px] font-medium uppercase tracking-wider text-muted">
           Height px
         </span>

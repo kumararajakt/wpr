@@ -19,7 +19,7 @@ function ColorRow({
   onRemove: () => void
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-edge bg-panel-deep p-2">
+    <div className="flex items-center gap-2 rounded-xl border border-edge bg-panel-deep p-2">
       <input
         type="color"
         value={color}
@@ -89,7 +89,7 @@ export function CustomPaletteEditor({ colors, onChange }: Props) {
           type="button"
           onClick={addAccent}
           disabled={accents.length >= MAX_ACCENTS}
-          className="mt-2 w-full rounded-lg border border-dashed border-edge px-3 py-1.5 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-2 w-full rounded-full border border-dashed border-edge px-3 py-1.5 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
         >
           + Add accent
         </button>

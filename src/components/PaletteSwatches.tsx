@@ -11,7 +11,7 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
   const customAccents = customColors ? customColors.slice(0, -1) : []
 
   return (
-    <ul className="flex flex-wrap gap-4">
+    <ul className="flex flex-wrap gap-3">
       {PALETTES.map((palette) => (
         <li key={palette.id}>
           <button
@@ -22,15 +22,16 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
             className="group flex flex-col items-center gap-1.5"
           >
             <span
-              className={`h-11 w-11 rounded-full border-2 transition-colors ${
+              className={`flex h-9 w-9 overflow-hidden rounded-full border-2 transition-colors ${
                 value === palette.id
                   ? 'border-heading'
-                  : 'border-edge-soft group-hover:border-edge-strong'
+                  : 'border-edge group-hover:border-edge-strong'
               }`}
-              style={{
-                background: `linear-gradient(135deg, ${palette.colors[0]}, ${palette.colors[1]})`,
-              }}
-            />
+            >
+              {palette.colors.map((color) => (
+                <span key={color} style={{ flex: 1, background: color }} />
+              ))}
+            </span>
             <span
               className={`text-[10px] font-medium uppercase tracking-wider ${
                 value === palette.id ? 'text-text' : 'text-muted'
@@ -52,16 +53,18 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
             className="group flex flex-col items-center gap-1.5"
           >
             <span
-              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed transition-colors ${
+              className={`flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-dashed transition-colors ${
                 customActive
                   ? 'border-heading'
-                  : 'border-edge-soft group-hover:border-edge-strong'
+                  : 'border-edge group-hover:border-edge-strong'
               }`}
               style={{
                 background: `conic-gradient(from 0deg, ${customAccents.join(', ')})`,
               }}
             >
-              <span className="text-sm leading-none text-neutral-950">+</span>
+              <span className="text-sm leading-none text-accent-text drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                +
+              </span>
             </span>
             <span
               className={`text-[10px] font-medium uppercase tracking-wider ${

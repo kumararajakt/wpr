@@ -162,23 +162,23 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg font-sans text-text antialiased">
-      <header className="relative z-10 shrink-0 border-b border-edge bg-bg">
-        <div className="flex h-14 w-full items-center justify-between gap-3 px-4 lg:px-8">
-          <div className="flex min-w-0 items-baseline gap-3">
-            <h1 className="font-display text-xl font-semibold tracking-tight text-heading">
+      <header className="relative z-10 shrink-0 border-b border-edge bg-nav backdrop-blur-xl">
+        <div className="flex h-16 w-full items-center justify-between gap-3 px-4 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-text font-display text-[10px] font-bold tracking-wider text-bg">
+              WPR
+            </span>
+            <h1 className="font-display text-[15px] font-semibold tracking-wide text-text">
               WLLPR
             </h1>
-            <p className="hidden font-mono text-[11px] uppercase tracking-widest text-muted sm:block">
-              Generative wallpapers
-            </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <DownloadButton
               onClick={handleDownload}
               disabled={downloading}
-              className="px-3 py-1.5 text-xs"
+              className="px-4 py-2 text-xs"
             />
-            <GenerateButton onClick={generate} className="px-3 py-1.5 text-xs" />
+            <GenerateButton onClick={generate} className="px-4 py-2 text-xs" />
             <ThemeToggle />
           </div>
         </div>
@@ -261,7 +261,7 @@ function App() {
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="rounded-lg border border-dashed border-edge px-4 py-2 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text"
+                    className="rounded-full border border-dashed border-edge px-4 py-2 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text"
                   >
                     {copied ? 'Link copied!' : 'Copy link'}
                   </button>

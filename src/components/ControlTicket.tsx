@@ -25,7 +25,7 @@ function PerfLine() {
 
 export function ControlTicket({ format, palette, mode, style, seed, children }: Props) {
   return (
-    <aside className="rounded-2xl border border-edge bg-panel p-5 shadow-xl shadow-black/40">
+    <aside className="rounded-2xl border border-edge bg-panel p-5 shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
       <header className="mb-5 flex items-baseline justify-between">
         <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted">
           Controls
