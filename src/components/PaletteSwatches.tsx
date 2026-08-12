@@ -24,8 +24,8 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
             <span
               className={`h-11 w-11 rounded-full border-2 transition-colors ${
                 value === palette.id
-                  ? 'border-neutral-100'
-                  : 'border-neutral-700 group-hover:border-neutral-500'
+                  ? 'border-heading'
+                  : 'border-edge-soft group-hover:border-edge-strong'
               }`}
               style={{
                 background: `linear-gradient(135deg, ${palette.colors[0]}, ${palette.colors[1]})`,
@@ -33,7 +33,7 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
             />
             <span
               className={`text-[10px] font-medium uppercase tracking-wider ${
-                value === palette.id ? 'text-neutral-200' : 'text-neutral-500'
+                value === palette.id ? 'text-text' : 'text-muted'
               }`}
             >
               {palette.name}
@@ -54,8 +54,8 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
             <span
               className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed transition-colors ${
                 customActive
-                  ? 'border-neutral-100'
-                  : 'border-neutral-700 group-hover:border-neutral-500'
+                  ? 'border-heading'
+                  : 'border-edge-soft group-hover:border-edge-strong'
               }`}
               style={{
                 background: `conic-gradient(from 0deg, ${customAccents.join(', ')})`,
@@ -65,7 +65,7 @@ export function PaletteSwatches({ value, onChange, customColors }: Props) {
             </span>
             <span
               className={`text-[10px] font-medium uppercase tracking-wider ${
-                customActive ? 'text-neutral-200' : 'text-neutral-500'
+                customActive ? 'text-text' : 'text-muted'
               }`}
             >
               Custom

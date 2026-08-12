@@ -34,7 +34,7 @@ function Thumb({ entry }: { entry: Snapshot }) {
   return (
     <canvas
       ref={canvasRef}
-      className="block rounded-md ring-1 ring-neutral-800 transition-shadow group-hover:ring-neutral-500"
+      className="block rounded-md ring-1 ring-edge transition-shadow group-hover:ring-edge-strong"
     />
   )
 }
@@ -42,7 +42,7 @@ function Thumb({ entry }: { entry: Snapshot }) {
 export function HistoryStrip({ history, onSelect }: Props) {
   return (
     <section>
-      <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+      <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
         Recent
       </span>
       <div className="mt-2 flex gap-3 overflow-x-auto pb-2">

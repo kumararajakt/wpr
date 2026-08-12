@@ -10,13 +10,13 @@ export function FavoriteButton({ active, onClick }: Props) {
       onClick={onClick}
       aria-pressed={active}
       aria-label="Toggle favorite"
-      className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-800 px-4 py-2 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
+      className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-edge px-4 py-2 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text"
     >
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
         className={`h-4 w-4 ${
-          active ? 'fill-amber-400 stroke-amber-400' : 'fill-none stroke-neutral-400'
+          active ? 'fill-amber-400 stroke-amber-400' : 'fill-none stroke-btn-text'
         }`}
         strokeWidth="1.5"
         strokeLinejoin="round"

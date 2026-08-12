@@ -11,6 +11,7 @@ import { ModeToggle } from './components/ModeToggle'
 import { PaletteSwatches } from './components/PaletteSwatches'
 import { SeedDisplay } from './components/SeedDisplay'
 import { StyleToggle } from './components/StyleToggle'
+import { ThemeToggle } from './components/ThemeToggle'
 import { WallpaperCanvas } from './components/WallpaperCanvas'
 import { downloadWallpaper } from './lib/download'
 import { loadFavorites, saveFavorites } from './lib/favorites'
@@ -30,7 +31,7 @@ import {
 } from './lib/share'
 import { cloneSnapshot, snapshotsEqual, type Snapshot } from './lib/snapshot'
 
-const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-neutral-500'
+const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-muted'
 const MAX_HISTORY = 6
 
 function App() {
@@ -160,15 +161,18 @@ function App() {
   })
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-neutral-950 font-sans text-neutral-200 antialiased">
-      <div className="flex min-h-0 w-full  flex-1 flex-col px-4 pb-4 pt-6 lg:px-8 lg:py-8">
-        <header className="mb-6 flex shrink-0 items-baseline justify-between lg:mb-8">
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-neutral-100">
+    <div className="flex h-dvh flex-col overflow-hidden bg-bg font-sans text-text antialiased">
+      <div className=" flex min-h-0 w-full  flex-1 flex-col px-4 pb-4 pt-6 lg:px-8 lg:py-8">
+        <header className="mb-6 flex shrink-0 items-center justify-between lg:mb-8">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-heading">
             WLLPR
           </h1>
-          <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-            Generative wallpapers
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+              Generative wallpapers
+            </p>
+            <ThemeToggle />
+          </div>
         </header>
 
         <div className="flex min-h-0 flex-1 flex-col gap-4 lg:flex-row lg:gap-6">
@@ -238,7 +242,7 @@ function App() {
 
                 <div className="flex items-end justify-between">
                   <SeedDisplay seed={seed} />
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
                     unique
                   </span>
                 </div>
@@ -251,7 +255,7 @@ function App() {
                     <button
                       type="button"
                       onClick={copyLink}
-                      className="rounded-lg border border-dashed border-neutral-800 px-4 py-2 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
+                      className="rounded-lg border border-dashed border-edge px-4 py-2 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text"
                     >
                       {copied ? 'Link copied!' : 'Copy link'}
                     </button>
@@ -265,24 +269,24 @@ function App() {
                       {favorites.map((favorite, i) => (
                         <li
                           key={`${favorite.seed}-${i}`}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-edge bg-panel-deep px-3 py-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => restore(favorite)}
+                          className="flex min-w-0 items-baseline gap-2 font-mono text-xs text-text transition-colors hover:text-text-hover"
                         >
-                          <button
-                            type="button"
-                            onClick={() => restore(favorite)}
-                            className="flex min-w-0 items-baseline gap-2 font-mono text-xs text-neutral-200 transition-colors hover:text-white"
-                          >
-                            <span className="shrink-0">{formatSeed(favorite.seed)}</span>
-                            <span className="truncate text-neutral-500">
-                              {favorite.palette.name} · {favorite.mode} · {favorite.style}
-                            </span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => removeFavorite(favorite)}
-                            aria-label={`Remove favorite ${favorite.seed}`}
-                            className="shrink-0 text-neutral-600 transition-colors hover:text-neutral-300"
-                          >
+                          <span className="shrink-0">{formatSeed(favorite.seed)}</span>
+                          <span className="truncate text-muted">
+                            {favorite.palette.name} · {favorite.mode} · {favorite.style}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removeFavorite(favorite)}
+                          aria-label={`Remove favorite ${favorite.seed}`}
+                          className="shrink-0 text-faint transition-colors hover:text-text-hover"
+                        >
                             ×
                           </button>
                         </li>
@@ -291,7 +295,7 @@ function App() {
                   </div>
                 )}
 
-                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-faint">
                   Space = generate · D = download
                 </p>
               </section>

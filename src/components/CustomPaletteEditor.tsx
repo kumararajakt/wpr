@@ -19,7 +19,7 @@ function ColorRow({
   onRemove: () => void
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-950 p-2">
+    <div className="flex items-center gap-2 rounded-lg border border-edge bg-panel-deep p-2">
       <input
         type="color"
         value={color}
@@ -28,17 +28,17 @@ function ColorRow({
         className="h-7 w-7 cursor-pointer shrink-0 border-0 bg-transparent p-0"
       />
       <span className="min-w-0 flex-1">
-        <span className="block text-[9px] font-medium uppercase tracking-wider text-neutral-500">
+        <span className="block text-[9px] font-medium uppercase tracking-wider text-muted">
           {label}
         </span>
-        <span className="block font-mono text-xs text-neutral-200">{color}</span>
+        <span className="block font-mono text-xs text-text">{color}</span>
       </span>
       {removable && (
         <button
           type="button"
           onClick={onRemove}
           aria-label={`Remove ${label} color`}
-          className="shrink-0 text-neutral-600 transition-colors hover:text-neutral-300"
+          className="shrink-0 text-faint transition-colors hover:text-text-hover"
         >
           ×
         </button>
@@ -70,7 +70,7 @@ export function CustomPaletteEditor({ colors, onChange }: Props) {
   return (
     <div className="space-y-3">
       <div>
-        <span className="mb-1.5 block text-[9px] font-medium uppercase tracking-wider text-neutral-500">
+        <span className="mb-1.5 block text-[9px] font-medium uppercase tracking-wider text-muted">
           Accents
         </span>
         <div className="grid grid-cols-2 gap-2">
@@ -89,14 +89,14 @@ export function CustomPaletteEditor({ colors, onChange }: Props) {
           type="button"
           onClick={addAccent}
           disabled={accents.length >= MAX_ACCENTS}
-          className="mt-2 w-full rounded-lg border border-dashed border-neutral-800 px-3 py-1.5 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-2 w-full rounded-lg border border-dashed border-edge px-3 py-1.5 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
         >
           + Add accent
         </button>
       </div>
 
       <div>
-        <span className="mb-1.5 block text-[9px] font-medium uppercase tracking-wider text-neutral-500">
+        <span className="mb-1.5 block text-[9px] font-medium uppercase tracking-wider text-muted">
           Base
         </span>
         <ColorRow

@@ -65,7 +65,7 @@ export function WallpaperCanvas({ format, palette, mode, style, seed }: Props) {
     <div ref={containerRef} className="flex min-h-0 w-full items-center justify-center">
       <canvas
         ref={canvasRef}
-        className="block max-w-full rounded-lg shadow-2xl shadow-black/50 ring-1 ring-neutral-800"
+        className="block max-w-full rounded-lg shadow-2xl shadow-black/50 ring-1 ring-edge"
       />
     </div>
   )

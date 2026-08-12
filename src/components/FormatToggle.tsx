@@ -14,8 +14,8 @@ export function FormatToggle({ value, onChange }: Props) {
       aria-pressed={value === id}
       className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
         value === id
-          ? 'bg-neutral-100 text-neutral-950'
-          : 'text-neutral-400 hover:text-neutral-200'
+          ? 'bg-accent-bg text-accent-text'
+          : 'text-btn-text hover:text-text'
       }`}
     >
       {label}
@@ -23,7 +23,7 @@ export function FormatToggle({ value, onChange }: Props) {
   )
 
   return (
-    <div className="grid grid-cols-2 gap-1 rounded-lg border border-neutral-800 bg-neutral-900 p-1">
+    <div className="grid grid-cols-2 gap-1 rounded-lg border border-edge bg-panel p-1">
       {FORMATS.map((format) => renderOption(format.id, format.label))}
       {renderOption(CUSTOM_FORMAT_ID, 'Custom')}
     </div>
