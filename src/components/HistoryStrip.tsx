@@ -1,23 +1,15 @@
 import { useEffect, useRef } from 'react'
-import type { Format } from '../lib/formats'
-import { drawWallpaper, type Mode } from '../lib/generator'
-import type { Palette } from '../lib/palettes'
-
-export interface HistoryEntry {
-  seed: number
-  palette: Palette
-  mode: Mode
-  format: Format
-}
+import { drawWallpaper } from '../lib/generator'
+import type { Snapshot } from '../lib/snapshot'
 
 interface Props {
-  history: HistoryEntry[]
-  onSelect: (entry: HistoryEntry) => void
+  history: Snapshot[]
+  onSelect: (entry: Snapshot) => void
 }
 
 const THUMB_MAX = 88
 
-function Thumb({ entry }: { entry: HistoryEntry }) {
+function Thumb({ entry }: { entry: Snapshot }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -35,7 +27,8 @@ function Thumb({ entry }: { entry: HistoryEntry }) {
     canvas.style.height = `${th}px`
 
     const ctx = canvas.getContext('2d')
-    if (ctx) drawWallpaper(ctx, canvas.width, canvas.height, entry.palette, entry.mode, entry.seed)
+    if (ctx)
+      drawWallpaper(ctx, canvas.width, canvas.height, entry.palette, entry.mode, entry.seed, entry.style)
   }, [entry])
 
   return (

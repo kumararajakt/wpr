@@ -1,4 +1,4 @@
-import { drawWallpaper, type Mode } from './generator'
+import { drawWallpaper, type Mode, type Style } from './generator'
 import type { Format } from './formats'
 import type { Palette } from './palettes'
 import { formatSeed } from './seed'
@@ -8,6 +8,7 @@ export function downloadWallpaper(
   palette: Palette,
   mode: Mode,
   seed: number,
+  style: Style = 'blobs',
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const canvas = document.createElement('canvas')
@@ -18,7 +19,7 @@ export function downloadWallpaper(
       reject(new Error('2d context unavailable'))
       return
     }
-    drawWallpaper(ctx, format.w, format.h, palette, mode, seed)
+    drawWallpaper(ctx, format.w, format.h, palette, mode, seed, style)
 
     canvas.toBlob((blob) => {
       if (!blob) {

@@ -2,23 +2,27 @@ import { useEffect, useMemo, useState } from 'react'
 import { ControlTicket } from './components/ControlTicket'
 import { CustomPaletteEditor } from './components/CustomPaletteEditor'
 import { DownloadButton } from './components/DownloadButton'
+import { FavoriteButton } from './components/FavoriteButton'
 import { FormatToggle } from './components/FormatToggle'
 import { GenerateButton } from './components/GenerateButton'
-import { HistoryStrip, type HistoryEntry } from './components/HistoryStrip'
+import { HistoryStrip } from './components/HistoryStrip'
 import { ModeToggle } from './components/ModeToggle'
 import { PaletteSwatches } from './components/PaletteSwatches'
 import { SeedDisplay } from './components/SeedDisplay'
+import { StyleToggle } from './components/StyleToggle'
 import { WallpaperCanvas } from './components/WallpaperCanvas'
 import { downloadWallpaper } from './lib/download'
+import { loadFavorites, saveFavorites } from './lib/favorites'
 import { FORMATS, type Format } from './lib/formats'
-import type { Mode } from './lib/generator'
+import type { Mode, Style } from './lib/generator'
 import { PALETTES, type Palette } from './lib/palettes'
-import { randomSeed } from './lib/seed'
+import { formatSeed, randomSeed } from './lib/seed'
 import {
   DEFAULT_CUSTOM_COLORS,
   readShareState,
   writeShareState,
 } from './lib/share'
+import { cloneSnapshot, snapshotsEqual, type Snapshot } from './lib/snapshot'
 
 const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-neutral-500'
 const MAX_HISTORY = 6
@@ -30,6 +34,7 @@ function App() {
         seed: randomSeed(),
         paletteId: PALETTES[0].id,
         mode: 'dark',
+        style: 'blobs',
         customColors: DEFAULT_CUSTOM_COLORS,
       }),
     [],
@@ -38,11 +43,13 @@ function App() {
   const [formatId, setFormatId] = useState<Format['id']>(FORMATS[0].id)
   const [paletteId, setPaletteId] = useState<Palette['id']>(initial.paletteId)
   const [mode, setMode] = useState<Mode>(initial.mode)
+  const [style, setStyle] = useState<Style>(initial.style)
   const [seed, setSeed] = useState<number>(initial.seed)
   const [customColors, setCustomColors] = useState<[string, string, string, string]>(
     initial.customColors,
   )
-  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [history, setHistory] = useState<Snapshot[]>([])
+  const [favorites, setFavorites] = useState<Snapshot[]>(loadFavorites)
   const [downloading, setDownloading] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -52,33 +59,48 @@ function App() {
       ? { id: 'custom', name: 'Custom', colors: customColors }
       : PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0]
 
+  const current: Snapshot = { seed, palette, mode, style, format }
+  const isFavorite = favorites.some((f) => snapshotsEqual(f, current))
+
   useEffect(() => {
-    writeShareState({ seed, paletteId, mode, customColors })
-  }, [seed, paletteId, mode, customColors])
+    writeShareState({ seed, paletteId, mode, style, customColors })
+  }, [seed, paletteId, mode, style, customColors])
+
+  useEffect(() => {
+    saveFavorites(favorites)
+  }, [favorites])
 
   const generate = () => {
-    setHistory((h) =>
-      [
-        { seed, palette: { ...palette, colors: [...palette.colors] as [string, string, string, string] }, mode, format },
-        ...h,
-      ].slice(0, MAX_HISTORY),
-    )
+    setHistory((h) => [cloneSnapshot(current), ...h].slice(0, MAX_HISTORY))
     setSeed(randomSeed())
   }
 
   const handleDownload = () => {
     setDownloading(true)
-    downloadWallpaper(format, palette, mode, seed)
+    downloadWallpaper(format, palette, mode, seed, style)
       .catch((err) => console.error('Download failed:', err))
       .finally(() => setDownloading(false))
   }
 
-  const restore = (entry: HistoryEntry) => {
+  const restore = (entry: Snapshot) => {
     setSeed(entry.seed)
     setPaletteId(entry.palette.id)
     if (entry.palette.id === 'custom') setCustomColors([...entry.palette.colors])
     setMode(entry.mode)
+    setStyle(entry.style)
     setFormatId(entry.format.id)
+  }
+
+  const toggleFavorite = () => {
+    if (isFavorite) {
+      setFavorites((prev) => prev.filter((f) => !snapshotsEqual(f, current)))
+    } else {
+      setFavorites((prev) => [cloneSnapshot(current), ...prev].slice(0, 12))
+    }
+  }
+
+  const removeFavorite = (entry: Snapshot) => {
+    setFavorites((prev) => prev.filter((f) => !snapshotsEqual(f, entry)))
   }
 
   const copyLink = () => {
@@ -127,13 +149,25 @@ function App() {
 
         <main className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
           <div className="space-y-6">
-            <WallpaperCanvas format={format} palette={palette} mode={mode} seed={seed} />
+            <WallpaperCanvas
+              format={format}
+              palette={palette}
+              mode={mode}
+              style={style}
+              seed={seed}
+            />
             {history.length > 0 && (
               <HistoryStrip history={history} onSelect={restore} />
             )}
           </div>
 
-          <ControlTicket format={format} palette={palette} mode={mode} seed={seed}>
+          <ControlTicket
+            format={format}
+            palette={palette}
+            mode={mode}
+            style={style}
+            seed={seed}
+          >
             <section className="space-y-5">
               <div>
                 <span className={`mb-2 block ${LABEL}`}>Format</span>
@@ -159,6 +193,11 @@ function App() {
                 <ModeToggle value={mode} onChange={setMode} />
               </div>
 
+              <div>
+                <span className={`mb-2 block ${LABEL}`}>Style</span>
+                <StyleToggle value={style} onChange={setStyle} />
+              </div>
+
               <div className="flex items-end justify-between">
                 <SeedDisplay seed={seed} />
                 <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
@@ -169,14 +208,50 @@ function App() {
               <div className="space-y-2">
                 <GenerateButton onClick={generate} />
                 <DownloadButton onClick={handleDownload} disabled={downloading} />
-                <button
-                  type="button"
-                  onClick={copyLink}
-                  className="w-full rounded-lg border border-dashed border-neutral-800 px-4 py-2 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
-                >
-                  {copied ? 'Link copied!' : 'Copy link'}
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <FavoriteButton active={isFavorite} onClick={toggleFavorite} />
+                  <button
+                    type="button"
+                    onClick={copyLink}
+                    className="rounded-lg border border-dashed border-neutral-800 px-4 py-2 text-xs font-medium text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-200"
+                  >
+                    {copied ? 'Link copied!' : 'Copy link'}
+                  </button>
+                </div>
               </div>
+
+              {favorites.length > 0 && (
+                <div>
+                  <span className={`mb-2 block ${LABEL}`}>Favorites</span>
+                  <ul className="space-y-1.5">
+                    {favorites.map((favorite, i) => (
+                      <li
+                        key={`${favorite.seed}-${i}`}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => restore(favorite)}
+                          className="flex min-w-0 items-baseline gap-2 font-mono text-xs text-neutral-200 transition-colors hover:text-white"
+                        >
+                          <span className="shrink-0">{formatSeed(favorite.seed)}</span>
+                          <span className="truncate text-neutral-500">
+                            {favorite.palette.name} · {favorite.mode} · {favorite.style}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removeFavorite(favorite)}
+                          aria-label={`Remove favorite ${favorite.seed}`}
+                          className="shrink-0 text-neutral-600 transition-colors hover:text-neutral-300"
+                        >
+                          ×
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
                 Space = generate · D = download

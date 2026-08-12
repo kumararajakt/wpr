@@ -1,9 +1,10 @@
-import type { Mode } from './generator'
+import type { Mode, Style } from './generator'
 
 export interface ShareState {
   seed: number
   paletteId: string
   mode: Mode
+  style: Style
   customColors: [string, string, string, string]
 }
 
@@ -20,6 +21,7 @@ export function readShareState(defaults: ShareState): ShareState {
     seed: defaults.seed,
     paletteId: defaults.paletteId,
     mode: defaults.mode,
+    style: defaults.style,
     customColors: [...defaults.customColors],
   }
 
@@ -31,6 +33,10 @@ export function readShareState(defaults: ShareState): ShareState {
 
   const mode = params.get('mode')
   if (mode === 'dark' || mode === 'light') state.mode = mode
+
+  const style = params.get('style')
+  if (style === 'blobs' || style === 'bands' || style === 'arcs' || style === 'dots')
+    state.style = style
 
   if (state.paletteId === 'custom') {
     const colors = state.customColors.map((_, i) => {
@@ -48,6 +54,7 @@ export function writeShareState(state: ShareState): void {
   params.set('seed', String(state.seed))
   params.set('palette', state.paletteId)
   params.set('mode', state.mode)
+  params.set('style', state.style)
   if (state.paletteId === 'custom') {
     state.customColors.forEach((c, i) => params.set(`c${i}`, c.replace('#', '')))
   }

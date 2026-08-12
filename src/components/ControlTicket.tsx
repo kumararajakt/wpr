@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Format } from '../lib/formats'
-import type { Mode } from '../lib/generator'
+import type { Mode, Style } from '../lib/generator'
 import type { Palette } from '../lib/palettes'
 import { formatSeed } from '../lib/seed'
 
@@ -8,6 +8,7 @@ interface Props {
   format: Format
   palette: Palette
   mode: Mode
+  style: Style
   seed: number
   children: ReactNode
 }
@@ -22,7 +23,7 @@ function PerfLine() {
   )
 }
 
-export function ControlTicket({ format, palette, mode, seed, children }: Props) {
+export function ControlTicket({ format, palette, mode, style, seed, children }: Props) {
   return (
     <aside className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5 shadow-xl shadow-black/40">
       <header className="mb-5 flex items-baseline justify-between">
@@ -59,6 +60,12 @@ export function ControlTicket({ format, palette, mode, seed, children }: Props) 
               Mode
             </dt>
             <dd className="font-mono text-xs capitalize text-neutral-200">{mode}</dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+              Style
+            </dt>
+            <dd className="font-mono text-xs capitalize text-neutral-200">{style}</dd>
           </div>
           <div>
             <dt className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">

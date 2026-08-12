@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import type { Format } from '../lib/formats'
-import { drawWallpaper, type Mode } from '../lib/generator'
+import { drawWallpaper, type Mode, type Style } from '../lib/generator'
 import type { Palette } from '../lib/palettes'
 
 interface Props {
   format: Format
   palette: Palette
   mode: Mode
+  style: Style
   seed: number
 }
 
@@ -15,7 +16,7 @@ const MAX_INT_WIDTH = 1280
 /** Cap on displayed width in CSS px. */
 const MAX_DISPLAY_WIDTH = 960
 
-export function WallpaperCanvas({ format, palette, mode, seed }: Props) {
+export function WallpaperCanvas({ format, palette, mode, style, seed }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -43,7 +44,7 @@ export function WallpaperCanvas({ format, palette, mode, seed }: Props) {
       canvas.height = Math.max(1, Math.round(intW * (format.h / format.w)))
 
       const ctx = canvas.getContext('2d')
-      if (ctx) drawWallpaper(ctx, canvas.width, canvas.height, palette, mode, seed)
+      if (ctx) drawWallpaper(ctx, canvas.width, canvas.height, palette, mode, seed, style)
     }
 
     const schedule = () => {
@@ -58,7 +59,7 @@ export function WallpaperCanvas({ format, palette, mode, seed }: Props) {
       observer.disconnect()
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [format, palette, mode, seed])
+  }, [format, palette, mode, style, seed])
 
   return (
     <div ref={containerRef} className="flex min-h-0 w-full items-center justify-center">
