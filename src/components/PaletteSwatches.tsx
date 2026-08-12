@@ -3,11 +3,14 @@ import { PALETTES, type Palette } from '../lib/palettes'
 interface Props {
   value: Palette['id']
   onChange: (id: Palette['id']) => void
+  customColors?: [string, string, string, string]
 }
 
-export function PaletteSwatches({ value, onChange }: Props) {
+export function PaletteSwatches({ value, onChange, customColors }: Props) {
+  const customActive = value === 'custom'
+
   return (
-    <ul className="flex gap-4">
+    <ul className="flex flex-wrap gap-4">
       {PALETTES.map((palette) => (
         <li key={palette.id}>
           <button
@@ -37,6 +40,38 @@ export function PaletteSwatches({ value, onChange }: Props) {
           </button>
         </li>
       ))}
+
+      {customColors && (
+        <li>
+          <button
+            type="button"
+            onClick={() => onChange('custom')}
+            aria-pressed={customActive}
+            aria-label="Custom palette"
+            className="group flex flex-col items-center gap-1.5"
+          >
+            <span
+              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed transition-colors ${
+                customActive
+                  ? 'border-neutral-100'
+                  : 'border-neutral-700 group-hover:border-neutral-500'
+              }`}
+              style={{
+                background: `linear-gradient(135deg, ${customColors[0]}, ${customColors[1]})`,
+              }}
+            >
+              <span className="text-sm leading-none text-neutral-950">+</span>
+            </span>
+            <span
+              className={`text-[10px] font-medium uppercase tracking-wider ${
+                customActive ? 'text-neutral-200' : 'text-neutral-500'
+              }`}
+            >
+              Custom
+            </span>
+          </button>
+        </li>
+      )}
     </ul>
   )
 }
