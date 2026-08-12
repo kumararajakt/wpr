@@ -162,20 +162,29 @@ function App() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg font-sans text-text antialiased">
-      <div className=" flex min-h-0 w-full  flex-1 flex-col px-4 pb-4 pt-6 lg:px-8 lg:py-8">
-        <header className="mb-6 flex shrink-0 items-center justify-between lg:mb-8">
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-heading">
-            WLLPR
-          </h1>
-          <div className="flex items-center gap-3">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+      <header className="relative z-10 shrink-0 border-b border-edge bg-bg">
+        <div className="flex h-14 w-full items-center justify-between gap-3 px-4 lg:px-8">
+          <div className="flex min-w-0 items-baseline gap-3">
+            <h1 className="font-display text-xl font-semibold tracking-tight text-heading">
+              WLLPR
+            </h1>
+            <p className="hidden font-mono text-[11px] uppercase tracking-widest text-muted sm:block">
               Generative wallpapers
             </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <DownloadButton
+              onClick={handleDownload}
+              disabled={downloading}
+              className="px-3 py-1.5 text-xs"
+            />
+            <GenerateButton onClick={generate} className="px-3 py-1.5 text-xs" />
             <ThemeToggle />
           </div>
-        </header>
+        </div>
+      </header>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-4 lg:flex-row lg:gap-6">
+      <div className="flex min-h-0 w-full flex-1 flex-col px-4 pb-4 pt-4 lg:flex-row lg:gap-6 lg:px-8 lg:pt-6">
           <div className="flex min-h-0 flex-1 flex-col gap-4 lg:gap-6">
             <div className="flex min-h-0 flex-1 items-center justify-center">
               <WallpaperCanvas
@@ -247,19 +256,15 @@ function App() {
                   </span>
                 </div>
 
-                <div className="space-y-2">
-                  <GenerateButton onClick={generate} />
-                  <DownloadButton onClick={handleDownload} disabled={downloading} />
-                  <div className="grid grid-cols-2 gap-2">
-                    <FavoriteButton active={isFavorite} onClick={toggleFavorite} />
-                    <button
-                      type="button"
-                      onClick={copyLink}
-                      className="rounded-lg border border-dashed border-edge px-4 py-2 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text"
-                    >
-                      {copied ? 'Link copied!' : 'Copy link'}
-                    </button>
-                  </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <FavoriteButton active={isFavorite} onClick={toggleFavorite} />
+                  <button
+                    type="button"
+                    onClick={copyLink}
+                    className="rounded-lg border border-dashed border-edge px-4 py-2 text-xs font-medium text-btn-text transition-colors hover:border-edge-strong hover:text-text"
+                  >
+                    {copied ? 'Link copied!' : 'Copy link'}
+                  </button>
                 </div>
 
                 {favorites.length > 0 && (
@@ -301,7 +306,6 @@ function App() {
               </section>
             </ControlTicket>
           </aside>
-        </div>
       </div>
     </div>
   )
