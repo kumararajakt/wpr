@@ -4,7 +4,21 @@ import type { Palette } from './palettes'
 import { mulberry32 } from './rng'
 
 export type Mode = 'dark' | 'light'
-export type Style = 'blobs' | 'bands' | 'arcs' | 'dots'
+export type Style = 'blobs' | 'bands' | 'arcs' | 'dots' | 'mix'
+export type ConcreteStyle = Exclude<Style, 'mix'>
+
+const CONCRETE_STYLES: readonly ConcreteStyle[] = ['blobs', 'bands', 'arcs', 'dots']
+
+/**
+ * `mix` picks a concrete style deterministically from the seed, so every render
+ * for a given seed (preview, export, thumbnail) resolves to the same style, and
+ * generating a new seed yields a new random style ("surprise me").
+ */
+export function resolveStyle(seed: number, style: Style): ConcreteStyle {
+  if (style !== 'mix') return style
+  const rand = mulberry32(seed)
+  return CONCRETE_STYLES[Math.floor(rand() * CONCRETE_STYLES.length)]
+}
 
 /**
  * Pure render pipeline. All coordinates are normalized (0–1) or proportional to
@@ -29,8 +43,9 @@ export function drawWallpaper(
 
   drawBase(ctx, w, h, dark, base)
 
+  const resolved = resolveStyle(seed, style)
   ctx.globalCompositeOperation = blend
-  switch (style) {
+  switch (resolved) {
     case 'bands':
       drawBands(ctx, w, h, accents, rand, dark)
       break

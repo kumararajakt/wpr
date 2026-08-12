@@ -5,6 +5,7 @@ const STYLES: { id: Style; label: string }[] = [
   { id: 'bands', label: 'Bands' },
   { id: 'arcs', label: 'Arcs' },
   { id: 'dots', label: 'Dots' },
+  { id: 'mix', label: 'Mix — random on each generate' },
 ]
 
 interface Props {
@@ -25,7 +26,7 @@ export function StyleToggle({ value, onChange }: Props) {
             value === style.id
               ? 'bg-neutral-100 text-neutral-950'
               : 'text-neutral-400 hover:text-neutral-200'
-          }`}
+          } ${style.id === 'mix' ? 'col-span-2' : ''}`}
         >
           {style.label}
         </button>

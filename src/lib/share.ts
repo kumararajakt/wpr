@@ -54,7 +54,13 @@ export function readShareState(defaults: ShareState): ShareState {
   if (mode === 'dark' || mode === 'light') state.mode = mode
 
   const style = params.get('style')
-  if (style === 'blobs' || style === 'bands' || style === 'arcs' || style === 'dots')
+  if (
+    style === 'blobs' ||
+    style === 'bands' ||
+    style === 'arcs' ||
+    style === 'dots' ||
+    style === 'mix'
+  )
     state.style = style
 
   const format = params.get('format')

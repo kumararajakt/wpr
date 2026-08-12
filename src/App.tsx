@@ -20,7 +20,7 @@ import {
   makeCustomFormat,
   type Format,
 } from './lib/formats'
-import type { Mode, Style } from './lib/generator'
+import { resolveStyle, type Mode, type Style } from './lib/generator'
 import { PALETTES, type Palette } from './lib/palettes'
 import { formatSeed, randomSeed } from './lib/seed'
 import {
@@ -72,6 +72,7 @@ function App() {
       : PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0]
 
   const current: Snapshot = { seed, palette, mode, style, format }
+  const displayStyle = resolveStyle(seed, style)
   const isFavorite = favorites.some((f) => snapshotsEqual(f, current))
 
   useEffect(() => {
@@ -188,7 +189,7 @@ function App() {
             format={format}
             palette={palette}
             mode={mode}
-            style={style}
+            style={displayStyle}
             seed={seed}
           >
             <section className="space-y-5">
