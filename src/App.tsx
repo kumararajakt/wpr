@@ -25,6 +25,8 @@ function App() {
   const format = FORMATS.find((f) => f.id === formatId) ?? FORMATS[0]
   const palette = PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0]
 
+  const generate = () => setSeed(randomSeed())
+
   const handleDownload = () => {
     setDownloading(true)
     downloadWallpaper(format, palette, mode, seed)
@@ -72,7 +74,7 @@ function App() {
               </div>
 
               <div className="space-y-2">
-                <GenerateButton onClick={() => setSeed(randomSeed())} />
+                <GenerateButton onClick={generate} />
                 <DownloadButton onClick={handleDownload} disabled={downloading} />
               </div>
             </section>

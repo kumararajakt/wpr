@@ -24,7 +24,10 @@ export function WallpaperCanvas({ format, palette, mode, seed }: Props) {
     const canvas = canvasRef.current
     if (!container || !canvas) return
 
+    let raf = 0
+
     const render = () => {
+      raf = 0
       const dpr = window.devicePixelRatio || 1
       const rect = container.getBoundingClientRect()
       const availW = Math.max(rect.width, 1)
@@ -43,11 +46,18 @@ export function WallpaperCanvas({ format, palette, mode, seed }: Props) {
       if (ctx) drawWallpaper(ctx, canvas.width, canvas.height, palette, mode, seed)
     }
 
-    render()
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(render)
+    }
 
-    const observer = new ResizeObserver(render)
+    schedule()
+
+    const observer = new ResizeObserver(schedule)
     observer.observe(container)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [format, palette, mode, seed])
 
   return (
