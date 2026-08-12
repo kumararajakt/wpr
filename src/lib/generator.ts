@@ -3,7 +3,7 @@ import { getNoiseTile } from './noise'
 import type { Palette } from './palettes'
 import { mulberry32 } from './rng'
 
-export type Mode = 'escuro' | 'claro'
+export type Mode = 'dark' | 'light'
 
 /**
  * Pure render pipeline, normalized (0–1) blob coordinates so the same call
@@ -18,7 +18,7 @@ export function drawWallpaper(
   seed: number,
 ): void {
   const rand = mulberry32(seed)
-  const dark = mode === 'escuro'
+  const dark = mode === 'dark'
   const base = palette.colors[3]
 
   // 1. Base gradient background
