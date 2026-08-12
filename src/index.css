@@ -78,6 +78,11 @@
     user-select: text;
   }
 
+  select option {
+    background-color: var(--panel);
+    color: var(--text);
+  }
+
   :focus-visible {
     outline: 2px solid var(--edge-strong);
     outline-offset: 2px;

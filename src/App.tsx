@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ControlTicket } from './components/ControlTicket'
 import { CustomPaletteEditor } from './components/CustomPaletteEditor'
 import { CustomSizeEditor } from './components/CustomSizeEditor'
 import { DownloadButton } from './components/DownloadButton'
@@ -21,7 +20,7 @@ import {
   makeCustomFormat,
   type Format,
 } from './lib/formats'
-import { resolveStyle, type Mode, type Style } from './lib/generator'
+import { type Mode, type Style } from './lib/generator'
 import { PALETTES, type Palette } from './lib/palettes'
 import { formatSeed, randomSeed } from './lib/seed'
 import {
@@ -73,7 +72,6 @@ function App() {
       : PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0]
 
   const current: Snapshot = { seed, palette, mode, style, format }
-  const displayStyle = resolveStyle(seed, style)
   const isFavorite = favorites.some((f) => snapshotsEqual(f, current))
 
   useEffect(() => {
@@ -202,15 +200,8 @@ function App() {
             )}
           </div>
 
-          <aside className="h-2/5 min-h-0 shrink-0 overflow-y-auto overscroll-contain lg:h-auto lg:w-80 lg:shrink-0">
-            <ControlTicket
-              format={format}
-              palette={palette}
-              mode={mode}
-              style={displayStyle}
-              seed={seed}
-            >
-              <section className="space-y-5">
+          <aside className="h-2/5 min-h-0 shrink-0 overflow-y-auto overscroll-contain rounded-2xl border border-edge bg-panel p-5 shadow-[0_4px_12px_rgba(0,0,0,0.1)] lg:h-auto lg:w-80 lg:shrink-0">
+            <section className="space-y-5">
                 <div>
                   <span className={`mb-2 block ${LABEL}`}>Format</span>
                   <FormatToggle value={formatId} onChange={setFormatId} />
@@ -300,11 +291,7 @@ function App() {
                   </div>
                 )}
 
-                <p className="font-mono text-[10px] uppercase tracking-widest text-faint">
-                  Space = generate · D = download
-                </p>
               </section>
-            </ControlTicket>
           </aside>
       </div>
     </div>

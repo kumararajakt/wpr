@@ -6,26 +6,33 @@ interface Props {
 }
 
 export function FormatToggle({ value, onChange }: Props) {
-  const renderOption = (id: Format['id'], label: string) => (
-    <button
-      key={id}
-      type="button"
-      onClick={() => onChange(id)}
-      aria-pressed={value === id}
-      className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-        value === id
-          ? 'bg-accent-bg text-accent-text'
-          : 'text-btn-text hover:text-text'
-      }`}
-    >
-      {label}
-    </button>
-  )
-
   return (
-    <div className="grid grid-cols-2 gap-1 rounded-full border border-edge bg-panel p-1">
-      {FORMATS.map((format) => renderOption(format.id, format.label))}
-      {renderOption(CUSTOM_FORMAT_ID, 'Custom')}
-    </div>
+    <label className="relative block">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value as Format['id'])}
+        aria-label="Select format"
+        className="w-full cursor-pointer appearance-none rounded-full border border-edge bg-panel py-2 pl-3.5 pr-9 text-sm font-medium text-text outline-none transition-colors hover:border-edge-strong focus-visible:border-edge-strong"
+      >
+        {FORMATS.map((format) => (
+          <option key={format.id} value={format.id}>
+            {format.label}
+          </option>
+        ))}
+        <option value={CUSTOM_FORMAT_ID}>Custom</option>
+      </select>
+      <svg
+        viewBox="0 0 10 6"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3.5 top-1/2 h-1.5 w-2.5 -translate-y-1/2 text-btn-text"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M1 1l4 4 4-4" />
+      </svg>
+    </label>
   )
 }
