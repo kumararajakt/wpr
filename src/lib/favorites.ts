@@ -1,6 +1,6 @@
 import type { Snapshot } from './snapshot'
 
-const KEY = 'wllpr:favorites'
+const KEY = 'wpr:favorites'
 
 export function loadFavorites(): Snapshot[] {
   try {

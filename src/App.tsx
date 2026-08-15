@@ -167,7 +167,7 @@ function App() {
               WPR
             </span>
             <h1 className="font-display text-[15px] font-semibold tracking-wide text-text">
-              WLLPR
+              WPR
             </h1>
           </div>
           <div className="flex items-center gap-2.5">

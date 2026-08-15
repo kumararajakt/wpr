@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const THEME_KEY = 'wllpr-theme'
+const THEME_KEY = 'wpr-theme'
 
 type Theme = 'dark' | 'light'
 

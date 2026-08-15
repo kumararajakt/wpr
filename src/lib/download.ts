@@ -29,7 +29,7 @@ export function downloadWallpaper(
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `wllpr-${format.id}-${formatSeed(seed)}.png`
+      a.download = `wpr-${format.id}-${formatSeed(seed)}.png`
       document.body.appendChild(a)
       a.click()
       a.remove()
